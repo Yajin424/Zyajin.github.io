@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环球旅行 - 探索世界的每一个角落</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white text-shadow">环球旅行</a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-custom">首页</a>
+                <a href="#destinations" class="text-white hover:text-accent transition-custom">目的地</a>
+                <a href="#stories" class="text-white hover:text-accent transition-custom">旅行故事</a>
+                <a href="#tips" class="text-white hover:text-accent transition-custom">旅行贴士</a>
+                <a href="#contact" class="text-white hover:text-accent transition-custom">联系我们</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-gray-800 hover:text-primary transition-custom py-2 border-b border-gray-100">首页</a>
+                <a href="#destinations" class="text-gray-800 hover:text-primary transition-custom py-2 border-b border-gray-100">目的地</a>
+                <a href="#stories" class="text-gray-800 hover:text-primary transition-custom py-2 border-b border-gray-100">旅行故事</a>
+                <a href="#tips" class="text-gray-800 hover:text-primary transition-custom py-2 border-b border-gray-100">旅行贴士</a>
+                <a href="#contact" class="text-gray-800 hover:text-primary transition-custom py-2">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1036/1920/1080" alt="壮观的山脉风景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/50"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white mb-6 leading-tight text-shadow">
+                探索世界的每一个角落
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-2xl mx-auto text-shadow">
+                记录旅行中的美好瞬间，分享独特的文化体验，一起发现这个世界的奇妙之处
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#destinations" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-custom">
+                    探索目的地
+                </a>
+                <a href="#stories" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-8 py-3 rounded-full font-medium transition-custom border border-white/40">
+                    阅读旅行故事
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <a href="#destinations" class="text-3xl">
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 目的地部分 -->
+    <section id="destinations" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">热门目的地</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">发现世界各地令人惊叹的目的地，从壮丽的自然景观到充满活力的城市，总有一处适合你</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 目的地卡片 1 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1031/800/600" alt="日本京都的红叶季节" class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="bg-accent/90 text-white text-sm px-3 py-1 rounded-full">亚洲</span>
+                            <h3 class="text-xl font-bold text-white mt-2">日本京都</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">探索千年古都的寺庙、花园和传统文化，特别是在秋季红叶季节美不胜收。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-amber-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                                <span class="text-gray-600 ml-2 text-sm">4.7 (234条评价)</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:underline">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 目的地卡片 2 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1039/800/600" alt="意大利威尼斯水城" class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="bg-accent/90 text-white text-sm px-3 py-1 rounded-full">欧洲</span>
+                            <h3 class="text-xl font-bold text-white mt-2">意大利威尼斯</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">在这座建在水上的城市中漫步，乘坐贡多拉，欣赏文艺复兴时期的建筑杰作。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-amber-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <span class="text-gray-600 ml-2 text-sm">4.9 (312条评价)</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:underline">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 目的地卡片 3 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1036/800/600" alt="新西兰皇后镇的湖泊和山脉" class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="bg-accent/90 text-white text-sm px-3 py-1 rounded-full">大洋洲</span>
+                            <h3 class="text-xl font-bold text-white mt-2">新西兰皇后镇</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">冒险爱好者的天堂，在这里可以体验蹦极、滑雪和壮丽的自然景观。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-amber-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-o"></i>
+                                <span class="text-gray-600 ml-2 text-sm">4.2 (189条评价)</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:underline">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                    查看全部目的地
+                    <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅行故事部分 -->
+    <section id="stories" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">旅行故事</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">每一次旅行都是一段独特的故事，听听这些旅行者分享他们难忘的经历</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 主要故事 -->
+                <div class="rounded-xl overflow-hidden shadow-lg bg-white">
+                    <div class="relative h-80">
+                        <img src="https://picsum.photos/id/1037/1200/800" alt="徒步喜马拉雅山脉的经历" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-primary text-white text-sm px-3 py-1 rounded-full">冒险</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/id/1012/100/100" alt="李明的头像" class="w-10 h-10 rounded-full object-cover">
+                            <div class="ml-3">
+                                <p class="font-medium">李明</p>
+                                <p class="text-gray-500 text-sm">2023年6月15日 · 10分钟阅读</p>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">喜马拉雅山脉的7天徒步之旅</h3>
+                        <p class="text-gray-600 mb-6">在海拔5000米的高度，我找到了内心的平静。这是一段充满挑战但也收获巨大的旅程，每天都有令人惊叹的景色和温暖的当地人情...</p>
+                        <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom">
+                            阅读全文
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 故事列表 -->
+                <div class="space-y-6">
+                    <!-- 故事项 1 -->
+                    <div class="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-custom">
+                        <div class="md:w-1/3">
+                            <img src="https://picsum.photos/id/1040/600/400" alt="巴黎咖啡馆的早晨" class="w-full h-40 object-cover rounded-lg">
+                        </div>
+                        <div class="md:w-2/3">
+                            <span class="text-sm text-primary font-medium">城市探索</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">巴黎咖啡馆的早晨时光</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">在塞纳河畔的小咖啡馆里，我度过了最惬意的一个早晨，观察当地人的生活方式...</p>
+                            <a href="#" class="text-primary text-sm font-medium hover:underline">阅读更多</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 故事项 2 -->
+                    <div class="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-custom">
+                        <div class="md:w-1/3">
+                            <img src="https://picsum.photos/id/1039/600/400" alt="马尔代夫的海滩日落" class="w-full h-40 object-cover rounded-lg">
+                        </div>
+                        <div class="md:w-2/3">
+                            <span class="text-sm text-primary font-medium">海滩度假</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">马尔代夫的完美日落体验</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">当太阳沉入印度洋时，整个天空变成了金色和粉红色的画布，这是我见过最美的日落...</p>
+                            <a href="#" class="text-primary text-sm font-medium hover:underline">阅读更多</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 故事项 3 -->
+                    <div class="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-custom">
+                        <div class="md:w-1/3">
+                            <img src="https://picsum.photos/id/1041/600/400" alt="摩洛哥的传统市场" class="w-full h-40 object-cover rounded-lg">
+                        </div>
+                        <div class="md:w-2/3">
+                            <span class="text-sm text-primary font-medium">文化体验</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">迷失在摩洛哥的传统市场</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">色彩、气味和声音交织在一起，马拉喀什的集市是一场感官的盛宴，我差点在这里迷路...</p>
+                            <a href="#" class="text-primary text-sm font-medium hover:underline">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅行贴士部分 -->
+    <section id="tips" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">旅行贴士</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">收集实用的旅行建议，帮助你规划更完美的旅程，避免常见的旅行陷阱</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 贴士卡片 1 -->
+                <div class="bg-light rounded-xl p-6 hover:shadow-lg transition-custom">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-suitcase text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">行李打包技巧</h3>
+                    <p class="text-gray-600 mb-4">学习如何高效打包行李，避免超重费用，同时确保带上所有必需品。卷衣服而不是折叠可以节省空间...</p>
+                    <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 贴士卡片 2 -->
+                <div class="bg-light rounded-xl p-6 hover:shadow-lg transition-custom">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-money text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">旅行预算控制</h3>
+                    <p class="text-gray-600 mb-4">如何在不牺牲体验的情况下节省旅行开支？提前预订、选择当地交通和餐厅是节省费用的好方法...</p>
+                    <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 贴士卡片 3 -->
+                <div class="bg-light rounded-xl p-6 hover:shadow-lg transition-custom">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-globe text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">语言沟通技巧</h3>
+                    <p class="text-gray-600 mb-4">在语言不通的国家如何有效沟通？学习基本短语、使用翻译应用和肢体语言都能帮上大忙...</p>
+                    <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 订阅部分 -->
+            <div class="mt-20 bg-primary rounded-2xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute right-0 top-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full"></div>
+                <div class="absolute left-10 bottom-10 w-32 h-32 bg-white/10 rounded-full"></div>
+                
+                <div class="relative z-10 max-w-3xl mx-auto text-center">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">获取更多旅行灵感和贴士</h3>
+                    <p class="text-white/80 mb-8">订阅我们的旅行通讯，每周收到精选目的地推荐和实用旅行建议</p>
+                    
+                    <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                        <input type="email" placeholder="输入你的邮箱地址" class="flex-1 px-5 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50">
+                        <button type="submit" class="bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-lg font-medium transition-custom whitespace-nowrap">
+                            立即订阅
+                        </button>
+                    </form>
+                    <p class="text-white/60 text-sm mt-4">我们尊重你的隐私，不会向第三方分享你的信息</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系部分 -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">联系我们</h2>
+                    <p class="text-gray-600 mb-8">有任何问题或合作意向？请随时与我们联系，我们会尽快回复你</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                <i class="fa fa-envelope text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-medium text-lg">电子邮件</h3>
+                                <p class="text-gray-600">info@globaltravel.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                <i class="fa fa-phone text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-medium text-lg">电话</h3>
+                                <p class="text-gray-600">+86 123 4567 8910</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                <i class="fa fa-map-marker text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-medium text-lg">地址</h3>
+                                <p class="text-gray-600">北京市朝阳区建国路88号环球旅行大厦</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">消息</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">环球旅行</h3>
+                    <p class="text-gray-400 mb-6">探索世界的每一个角落，记录旅行中的美好瞬间</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-medium mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-custom">首页</a></li>
+                        <li><a href="#destinations" class="text-gray-400 hover:text-white transition-custom">目的地</a></li>
+                        <li><a href="#stories" class="text-gray-400 hover:text-white transition-custom">旅行故事</a></li>
+                        <li><a href="#tips" class="text-gray-400 hover:text-white transition-custom">旅行贴士</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-custom">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-medium mb-4">热门目的地</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">日本京都</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">意大利威尼斯</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">新西兰皇后镇</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">泰国清迈</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">法国巴黎</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-medium mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-envelope mr-2"></i>
+                            <span>info@globaltravel.com</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-phone mr-2"></i>
+                            <span>+86 123 4567 8910</span>
+                        </li>
+                        <li class="flex items-start text-gray-400">
+                            <i class="fa fa-map-marker mr-2 mt-1"></i>
+                            <span>北京市朝阳区建国路88号环球旅行大厦</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 环球旅行博客. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/90', 'backdrop-blur-sm', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.add('bg-transparent');
+                navbar.classList.remove('bg-dark/90', 'backdrop-blur-sm', 'shadow-md');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', () => {
+            if (menuOpen) {
+                // 关闭菜单
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                // 打开菜单
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (menuOpen) {
+                    mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                    menuOpen = false;
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 图片懒加载
+        document.addEventListener("DOMContentLoaded", function() {
+            const lazyImages = [].slice.call(document.querySelectorAll("img"));
+            
+            if ("IntersectionObserver" in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src || lazyImage.src;
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
