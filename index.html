@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的兴趣爱好</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .hobby-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .hobby-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hobby-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .hobby-title {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .hobby-description {
+            color: #666;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .hobby-description.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .toggle-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .toggle-btn:hover {
+            background: #45a049;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .dark-mode {
+            background-color: #333;
+            color: white;
+        }
+
+        .dark-mode .hobby-card {
+            background-color: #444;
+        }
+
+        .dark-mode .hobby-title,
+        .dark-mode .hobby-description {
+            color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switch">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+        <span id="themeText">切换到深色模式</span>
+    </div>
+
+    <header>
+        <h1>我的兴趣爱好</h1>
+        <p>探索生活中的美好事物</p>
+    </header>
+
+    <div class="hobby-container">
+        <div class="hobby-card">
+            <img src="https://picsum.photos/id/24/600/400" alt="阅读书籍" class="hobby-img">
+            <h2 class="hobby-title">阅读</h2>
+            <p>探索不同世界的故事和知识</p>
+            <button class="toggle-btn">了解更多</button>
+            <div class="hobby-description">
+                我喜欢阅读各类书籍，尤其是科幻小说和历史书籍。阅读不仅能拓宽视野，还能让我在繁忙的生活中找到宁静。最近正在读《三体》系列，被其中的宇宙观深深吸引。
+            </div>
+        </div>
+
+        <div class="hobby-card">
+            <img src="https://picsum.photos/id/237/600/600" alt="我的世界苦力怕头像" class="hobby-img">
+            <h2 class="hobby-title">我的世界</h2>
+            <p>在方块世界中创造无限可能</p>
+            <button class="toggle-btn">了解更多</button>
+            <div class="hobby-description">
+                我非常喜欢玩《我的世界》，这款游戏给了我无限的创造空间。我特别喜欢游戏中的苦力怕，虽然它会爆炸，但独特的外形让我觉得很有趣。我喜欢建造各种建筑，探索洞穴，与朋友一起玩多人模式。最近正在尝试制作一个中世纪城堡，已经花费了数十小时，非常有成就感。
+            </div>
+        </div>
+
+        <div class="hobby-card">
+            <img src="https://picsum.photos/id/1059/600/400" alt="骑行照片" class="hobby-img">
+            <h2 class="hobby-title">骑行</h2>
+            <p>感受风的速度，探索城市与自然</p>
+            <button class="toggle-btn">了解更多</button>
+            <div class="hobby-description">
+                骑行是我最喜欢的户外运动之一。周末时，我常常会进行长途骑行，探索周边的小镇和自然风光。目前我的骑行总里程已经超过5000公里，最喜欢的路线是沿着河边的绿道。骑行不仅锻炼了我的体能，也让我发现了许多身边的美景。
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 我的兴趣爱好展示 | 用简单创造美好</p>
+    </footer>
+
+    <script>
+        // 为每个卡片添加点击事件，显示/隐藏详细描述
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const description = this.nextElementSibling;
+                description.classList.toggle('active');
+                
+                // 切换按钮文本
+                if (description.classList.contains('active')) {
+                    this.textContent = '收起';
+                } else {
+                    this.textContent = '了解更多';
+                }
+            });
+        });
+
+        // 深色/浅色模式切换功能
+        const themeToggle = document.getElementById('themeToggle');
+        const themeText = document.getElementById('themeText');
+        const body = document.body;
+
+        // 检查本地存储中的主题偏好
+        if (localStorage.getItem('darkMode') === 'true') {
+            body.classList.add('dark-mode');
+            themeToggle.checked = true;
+            themeText.textContent = '切换到浅色模式';
+        }
+
+        themeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                themeText.textContent = '切换到浅色模式';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                body.classList.remove('dark-mode');
+                themeText.textContent = '切换到深色模式';
+                localStorage.setItem('darkMode', 'false');
+            }
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.hobby-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
+    
